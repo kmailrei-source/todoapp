@@ -31,7 +31,7 @@ export default function Home() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") addTask();
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) addTask();
   };
 
   const remaining = tasks.filter((t) => !t.done).length;
